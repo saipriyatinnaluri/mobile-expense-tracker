@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6750a4">
+  <title>My Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">PERSONAL FINANCE</p>
+        <h1>My Expenses</h1>
+        <p class="sub">A little more mindful, every day.</p>
+      </div>
+      <div class="mark">₹</div>
+    </header>
+
+    <section class="summary">
+      <p>Total expenses</p>
+      <h2 id="total">₹0.00</h2>
+      <span id="count">0 transactions</span>
+    </section>
+
+    <section class="panel">
+      <h2>Add an expense</h2>
+      <form id="expense-form">
+        <label>Expense name
+          <input id="title" type="text" placeholder="e.g. Lunch" maxlength="50" required>
+        </label>
+        <div class="two">
+          <label>Amount (₹)
+            <input id="amount" type="number" min="0.01" step="0.01" placeholder="150" required>
+          </label>
+          <label>Date
+            <input id="date" type="date" required>
+          </label>
+        </div>
+        <label>Category
+          <select id="category">
+            <option>Food</option><option>Travel</option><option>Shopping</option>
+            <option>Bills</option><option>Education</option><option>Other</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">＋ Add expense</button>
+        <p id="message" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="transactions">
+      <div class="section-heading">
+        <h2>Transactions</h2>
+        <select id="filter" aria-label="Filter by category">
+          <option>All</option><option>Food</option><option>Travel</option>
+          <option>Shopping</option><option>Bills</option><option>Education</option><option>Other</option>
+        </select>
+      </div>
+      <div id="expense-list" class="list">
+        <div class="empty">Your expenses will appear here.</div>
+      </div>
+    </section>
+
+    <section class="tools">
+      <button id="export" class="secondary" type="button">Export JSON backup</button>
+      <label class="secondary import">Import JSON backup
+        <input id="import-file" type="file" accept="application/json,.json">
+      </label>
+    </section>
+    <footer>Saved on this device using IndexedDB · No account required</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
